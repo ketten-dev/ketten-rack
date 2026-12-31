@@ -13,3 +13,6 @@ assets/profiles/mijn_*.json
 *.vst3
 *.clap
 *.pdb
+
+.vercel
+.env*
