@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#d4af37" />
+  <title>KettenRack Web — 28 Instruments · SF2 · GP-5 IR · Web MIDI</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 1. HEADER BAR -->
+    <header class="card header-bar">
+      <div class="header-left">
+        <svg class="ketten-logo" viewBox="190 80 420 140" xmlns="http://www.w3.org/2000/svg" aria-label="Ketten logo">
+          <defs>
+            <g id="ketten-pinda">
+              <path d="M 30,15 A 35,35 0 1,0 30,85 C 50,85 55,70 75,70 C 95,70 100,85 120,85 A 35,35 0 1,0 120,15 C 100,15 95,30 75,30 C 55,30 50,15 30,15 Z" fill="none" stroke="#D4AF37" stroke-width="4.5"></path>
+              <circle cx="30" cy="50" r="16" fill="none" stroke="#D4AF37" stroke-width="5"></circle>
+              <circle cx="30" cy="50" r="7" fill="#D4AF37"></circle>
+              <circle cx="120" cy="50" r="16" fill="none" stroke="#D4AF37" stroke-width="5"></circle>
+              <circle cx="120" cy="50" r="7" fill="#D4AF37"></circle>
+            </g>
+            <linearGradient id="ketten-vervaging" gradientUnits="userSpaceOnUse" x1="-76" y1="0" x2="226" y2="0">
+              <stop offset="0" stop-color="white" stop-opacity="0"></stop>
+              <stop offset="0.23178807947019867" stop-color="white" stop-opacity="1"></stop>
+              <stop offset="0.7682119205298014" stop-color="white" stop-opacity="1"></stop>
+              <stop offset="1" stop-color="white" stop-opacity="0"></stop>
+            </linearGradient>
+            <mask id="ketten-masker" maskUnits="userSpaceOnUse" x="-200" y="-100" width="600" height="300">
+              <rect x="-200" y="-100" width="600" height="300" fill="url(#ketten-vervaging)"></rect>
+            </mask>
+          </defs>
+          <g transform="translate(400, 150) scale(1.6) translate(-75, -50)">
+            <g mask="url(#ketten-masker)">
+              <use href="#ketten-pinda" opacity="0.6" transform="translate(-42, 50) scale(0.8) translate(-30, -50)"></use>
+              <use href="#ketten-pinda" opacity="0.6" transform="translate(120, 50) scale(0.8) translate(-30, -50)"></use>
+              <use href="#ketten-pinda" opacity="1" transform="translate(0, 0)"></use>
+            </g>
+          </g>
+        </svg>
+        <div class="brand-text">
+          <div class="brand-title">KETTEN RACK</div>
+          <div class="brand-sub">28 INSTRUMENTS · 128+ SF2 · GP-5 IR · WEB MIDI</div>
+        </div>
+        <span class="v-sep"></span>
+        <span id="midiPill" class="pill pill-red">MIDI: LOS</span>
+        <button id="btnMidiConnect" class="btn">Verbinden</button>
+        <button id="btnAudioStart" class="btn btn-gold-outline">Audio Aan</button>
+      </div>
+
+      <div class="header-right">
+        <button id="btnStopLearn" class="btn btn-red hidden">Stop Learn</button>
+        <div class="menu-anchor">
+          <button id="btnMidiSettings" class="btn btn-gold-text">MIDI Instellingen</button>
+          <div id="midiSettingsMenu" class="popover hidden">
+            <div class="popover-title">MIDI &amp; Akai MPK Mini</div>
+            <label class="field-row">
+              <span>Ingang:</span>
+              <select id="selMidiInput" class="select-compact">
+                <option value="all">Alle MIDI keyboards</option>
+              </select>
+            </label>
+            <div class="popover-actions">
+              <button id="btnSendMpkOled" class="btn btn-gold">KETTEN → MPK OLED</button>
+              <button id="btnResetMpkMap" class="btn">Reset MPK mapping</button>
+            </div>
+            <label class="field-row check-row">
+              <input id="chkShowKeyboard" type="checkbox" checked />
+              <span>Mini-klavier tonen</span>
+            </label>
+            <div id="mpkHint" class="popover-note">
+              MPK Mini MK3 knoppen K1–K8 (CC 70–77) staan standaard gekoppeld aan de bovenste rij. Rechtermuisknop op elke knop = Learn!
+            </div>
+          </div>
+        </div>
+        <button id="btnSaveProfile" class="btn">Bewaar</button>
+        <button id="btnLoadProfile" class="btn">Laad</button>
+        <input id="fileLoadProfile" type="file" accept=".json" class="hidden" />
+        <div class="peak-meter" title="Stereo output peak">
+          <div class="peak-track"><div id="peakL" class="peak-fill"></div></div>
+          <div class="peak-track"><div id="peakR" class="peak-fill"></div></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. LEARN / STATUS BANNER -->
+    <div id="learnBanner" class="card card-learn hidden">
+      <span class="pill pill-gold">LEARN</span>
+      <span id="learnText" class="learn-text">Draai een knop of druk een pad op je keyboard...</span>
+      <button id="btnLearnCancel" class="btn">Stoppen</button>
+    </div>
+    <div id="toastBar" class="toast-bar hidden"></div>
+
+    <!-- 3. INSTRUMENT / SOURCE SECTION (14 Klank + 2 Volume = 2x8 bank) -->
+    <section class="card instrument-card">
+      <div class="inst-left">
+        <div class="inst-selector-row">
+          <button id="btnPrevSrc" class="btn btn-icon" title="Vorig instrument">◀</button>
+          <div class="menu-anchor inst-menu-wrap">
+            <button id="btnSrcMenu" class="btn btn-src-menu">
+              <span id="srcMenuLabel">[Keys &amp; Organ] Ketten Piano v</span>
+            </button>
+            <div id="srcMenuDropdown" class="dropdown hidden"></div>
+          </div>
+          <button id="btnNextSrc" class="btn btn-icon" title="Volgend instrument">▶</button>
+          <button id="btnTestSound" class="btn btn-gold">Test Geluid</button>
+        </div>
+
+        <div id="instContext" class="inst-context"></div>
+
+        <div class="inst-meta-row">
+          <span id="midiActivityPill" class="pill pill-muted">MIDI: Wacht op noten · 0 st</span>
+        </div>
+        <div class="inst-hint">
+          14 Klank + 2 Vol · Rij 1: K1–K8 · Rij 2: Shift+K1–K8 · R-klik: Learn · Toetsen: A–L
+        </div>
+      </div>
+
+      <span class="v-sep tall"></span>
+
+      <div class="inst-knobs">
+        <div id="instRow1" class="knob-row"></div>
+        <div id="instRow2" class="knob-row"></div>
+      </div>
+    </section>
+
+    <!-- 4. FX & VALETON GP-5 IR RACK (5 Equal Ketten Gold Cards) -->
+    <section id="fxRack" class="fx-rack">
+      <!-- DRIVE -->
+      <div class="card fx-card" data-fx-slot="0">
+        <div class="fx-head">
+          <button class="led-toggle" data-bypass-slot="0">
+            <span class="led-dot"></span><span>DRIVE</span>
+          </button>
+        </div>
+        <div id="fxKnobs0" class="fx-knobs two-up"></div>
+        <div class="fx-foot">Asym. warm tube clip</div>
+      </div>
+
+      <!-- GP-5 IR -->
+      <div class="card fx-card active" data-fx-slot="1">
+        <div class="fx-head">
+          <button class="led-toggle on" data-bypass-slot="1">
+            <span class="led-dot"></span><span>GP-5 IR</span>
+          </button>
+          <button id="btnUploadIr" class="btn btn-mini" title="Laad eigen Valeton GP-5 .wav IR">.wav</button>
+          <input id="fileIr" type="file" accept=".wav,audio/wav" class="hidden" />
+        </div>
+        <select id="selIr" class="select-ir">
+          <option value="">Laden...</option>
+        </select>
+        <div id="fxKnobs1" class="fx-knobs"></div>
+        <div id="irInfo" class="fx-foot truncate">13 starter IRs klaar</div>
+      </div>
+
+      <!-- CHORUS -->
+      <div class="card fx-card" data-fx-slot="2">
+        <div class="fx-head">
+          <button class="led-toggle" data-bypass-slot="2">
+            <span class="led-dot"></span><span>CHORUS</span>
+          </button>
+        </div>
+        <div id="fxKnobs2" class="fx-knobs"></div>
+        <div class="fx-foot">Stereo quadrature LFO</div>
+      </div>
+
+      <!-- DELAY -->
+      <div class="card fx-card" data-fx-slot="3">
+        <div class="fx-head">
+          <button class="led-toggle" data-bypass-slot="3">
+            <span class="led-dot"></span><span>DELAY</span>
+          </button>
+        </div>
+        <div id="fxKnobs3" class="fx-knobs"></div>
+        <div class="fx-foot">Analog ping-pong tape</div>
+      </div>
+
+      <!-- REVERB -->
+      <div class="card fx-card active" data-fx-slot="4">
+        <div class="fx-head">
+          <button class="led-toggle on" data-bypass-slot="4">
+            <span class="led-dot"></span><span>REVERB</span>
+          </button>
+        </div>
+        <div id="fxKnobs4" class="fx-knobs"></div>
+        <div class="fx-foot">Stereo 8-comb hall</div>
+      </div>
+    </section>
+
+    <!-- 5. VISUALIZER STAGE + OLED MIRROR -->
+    <section class="card visualizer-card">
+      <div class="oled-col">
+        <div class="oled-screen">
+          <div id="oledLine1" class="oled-l1">KETTEN</div>
+          <div id="oledLine2" class="oled-l2">WEB MIDI - Piano</div>
+        </div>
+        <div class="oled-buttons">
+          <button id="btnOledMpk" class="btn btn-mini" title="Stuur 'KETTEN' naar het MPK Mini MK3 OLED schermpje (RAM SysEx)">KETTEN → MPK</button>
+          <button id="btnToggleKeys" class="btn btn-mini btn-active">Klavier</button>
+        </div>
+        <div class="oled-hint">
+          Klik op visualizer voor Scope / FFT · R-klik op knop voor Learn
+        </div>
+      </div>
+      <div class="visualizer-wrap">
+        <canvas id="visCanvas" title="Klik om weergave te wisselen (Scope + FFT / Oscilloscope / Spectrum)"></canvas>
+      </div>
+    </section>
+
+    <!-- 6. TOGGLEABLE 25-KEY MINI KEYBOARD (C3..C5, mirrors MIDI + click/touch + QWERTY) -->
+    <section id="miniKeyboardCard" class="card keyboard-card">
+      <div id="pianoKeys" class="piano-keys"></div>
+    </section>
+  </div>
+
+  <!-- Right-Click Knob Context Menu -->
+  <div id="knobCtxMenu" class="ctx-menu hidden">
+    <div id="ctxTitle" class="ctx-title">Param</div>
+    <button id="ctxLearn" class="ctx-item">Learn (koppel MIDI knop)</button>
+    <button id="ctxStopLearn" class="ctx-item hidden">Stop Learn</button>
+    <button id="ctxUnmap" class="ctx-item hidden">Koppeling wissen</button>
+    <button id="ctxReset" class="ctx-item">Reset naar standaard</button>
+  </div>
+
+  <script type="module" src="app.js?v=3"></script>
+</body>
+</html>

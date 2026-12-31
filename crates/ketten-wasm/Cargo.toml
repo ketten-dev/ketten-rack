@@ -1,0 +1,13 @@
+[package]
+name = "ketten_wasm"
+version = "0.1.0"
+edition = "2021"
+authors = ["Ketten <info@ketten.nl>"]
+license = "MIT"
+description = "Zero-glue WebAssembly AudioWorklet engine for KettenRack Web"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+ketten_dsp = { path = "../ketten-dsp" }

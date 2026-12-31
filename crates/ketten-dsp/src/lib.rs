@@ -1,0 +1,9 @@
+pub mod convolver;
+pub mod doom;
+pub mod effects;
+pub mod hardkick;
+pub mod piano;
+pub mod sampler;
+pub mod sf2;
+pub mod shaper;
+pub mod versatile;

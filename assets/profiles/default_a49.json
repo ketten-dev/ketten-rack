@@ -1,0 +1,40 @@
+{
+  "profile_name": "Standaard A49 (Ketten)",
+  "osc_enabled": true,
+  "osc_target": "127.0.0.1:8000",
+  "encoder_sensitivity": 0.0025,
+  "touch_deadzone": 4,
+  "knob_mappings": [
+    { "target": "PianoBrightness", "source": { "A49Knob": { "slot": 0, "shifted": false } }, "min": 0.0, "max": 1.0, "invert": false, "sensitivity": 0.0025 },
+    { "target": "PianoHammer", "source": { "A49Knob": { "slot": 1, "shifted": false } }, "min": 0.0, "max": 1.0, "invert": false, "sensitivity": 0.0025 },
+    { "target": "DriveAmount", "source": { "A49Knob": { "slot": 2, "shifted": false } }, "min": 0.0, "max": 1.0, "invert": false, "sensitivity": 0.0025 },
+    { "target": "IrMix", "source": { "A49Knob": { "slot": 3, "shifted": false } }, "min": 0.0, "max": 1.0, "invert": false, "sensitivity": 0.0025 },
+    { "target": "ChorusMix", "source": { "A49Knob": { "slot": 4, "shifted": false } }, "min": 0.0, "max": 1.0, "invert": false, "sensitivity": 0.0025 },
+    { "target": "DelayMix", "source": { "A49Knob": { "slot": 5, "shifted": false } }, "min": 0.0, "max": 1.0, "invert": false, "sensitivity": 0.0025 },
+    { "target": "ReverbMix", "source": { "A49Knob": { "slot": 6, "shifted": false } }, "min": 0.0, "max": 1.0, "invert": false, "sensitivity": 0.0025 },
+    { "target": "MasterGain", "source": { "A49Knob": { "slot": 7, "shifted": false } }, "min": 0.0, "max": 1.0, "invert": false, "sensitivity": 0.0025 },
+    { "target": "PianoRelease", "source": { "A49Knob": { "slot": 0, "shifted": true } }, "min": 0.0, "max": 1.0, "invert": false, "sensitivity": 0.0025 },
+    { "target": "DriveTone", "source": { "A49Knob": { "slot": 1, "shifted": true } }, "min": 0.0, "max": 1.0, "invert": false, "sensitivity": 0.0025 },
+    { "target": "IrLowCut", "source": { "A49Knob": { "slot": 2, "shifted": true } }, "min": 0.0, "max": 1.0, "invert": false, "sensitivity": 0.0025 },
+    { "target": "IrHighCut", "source": { "A49Knob": { "slot": 3, "shifted": true } }, "min": 0.0, "max": 1.0, "invert": false, "sensitivity": 0.0025 },
+    { "target": "DelayTime", "source": { "A49Knob": { "slot": 4, "shifted": true } }, "min": 0.0, "max": 1.0, "invert": false, "sensitivity": 0.0025 },
+    { "target": "DelayFeedback", "source": { "A49Knob": { "slot": 5, "shifted": true } }, "min": 0.0, "max": 1.0, "invert": false, "sensitivity": 0.0025 },
+    { "target": "ReverbSize", "source": { "A49Knob": { "slot": 6, "shifted": true } }, "min": 0.0, "max": 1.0, "invert": false, "sensitivity": 0.0025 },
+    { "target": "ReverbDamping", "source": { "A49Knob": { "slot": 7, "shifted": true } }, "min": 0.0, "max": 1.0, "invert": false, "sensitivity": 0.0025 }
+  ],
+  "button_mappings": [
+    { "button_id": 16, "action": { "ReaperOsc": { "label": "Play", "osc_addr": "/play", "value": 1.0 } } },
+    { "button_id": 20, "action": { "ReaperOsc": { "label": "Stop", "osc_addr": "/stop", "value": 1.0 } } },
+    { "button_id": 18, "action": { "ReaperOsc": { "label": "Record", "osc_addr": "/record", "value": 1.0 } } },
+    { "button_id": 17, "action": { "ReaperOsc": { "label": "Naar start", "osc_addr": "/action/40042", "value": null } } },
+    { "button_id": 22, "action": { "ReaperOsc": { "label": "Loop", "osc_addr": "/repeat", "value": 1.0 } } },
+    { "button_id": 23, "action": { "ReaperOsc": { "label": "Metronoom", "osc_addr": "/click", "value": 1.0 } } },
+    { "button_id": 24, "action": { "ReaperOsc": { "label": "Tap Tempo", "osc_addr": "/action/1134", "value": null } } },
+    { "button_id": 32, "action": { "ReaperOsc": { "label": "Undo", "osc_addr": "/action/40029", "value": null } } },
+    { "button_id": 33, "action": { "ReaperOsc": { "label": "Redo", "osc_addr": "/action/40030", "value": null } } },
+    { "button_id": 34, "action": { "ReaperOsc": { "label": "Quantize", "osc_addr": "/action/40728", "value": null } } },
+    { "button_id": 35, "action": { "ReaperOsc": { "label": "Auto Latch", "osc_addr": "/action/40074", "value": null } } },
+    { "button_id": 21, "action": { "ReaperOsc": { "label": "Clear", "osc_addr": "/action/40006", "value": null } } },
+    { "button_id": 96, "action": "NextIr" }
+  ]
+}

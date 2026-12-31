@@ -1,0 +1,62 @@
+﻿{
+    "soundfonts":  [
+                       {
+                           "file":  "assets/soundfonts/TimGM6mb.sf2",
+                           "name":  "TimGM6mb"
+                       }
+                   ],
+    "irs":  [
+                {
+                    "file":  "assets/irs/01_Ketten_Warm_2x12_Cab.wav",
+                    "name":  "01_Ketten_Warm_2x12_Cab"
+                },
+                {
+                    "file":  "assets/irs/02_Ketten_Studio_Room.wav",
+                    "name":  "02_Ketten_Studio_Room"
+                },
+                {
+                    "file":  "assets/irs/03_Ketten_Cathedral_Hall.wav",
+                    "name":  "03_Ketten_Cathedral_Hall"
+                },
+                {
+                    "file":  "assets/irs/04_Sunn_200s_Doom_Cab.wav",
+                    "name":  "04_Sunn_200s_Doom_Cab"
+                },
+                {
+                    "file":  "assets/irs/05_Ampeg_SVT_8x10_Bass.wav",
+                    "name":  "05_Ampeg_SVT_8x10_Bass"
+                },
+                {
+                    "file":  "assets/irs/06_Mesa_OS_4x12_57_M160.wav",
+                    "name":  "06_Mesa_OS_4x12_57_M160"
+                },
+                {
+                    "file":  "assets/irs/07_Brit_67_Greenback_4x12.wav",
+                    "name":  "07_Brit_67_Greenback_4x12"
+                },
+                {
+                    "file":  "assets/irs/08_Hiwatt_70s_4x12.wav",
+                    "name":  "08_Hiwatt_70s_4x12"
+                },
+                {
+                    "file":  "assets/irs/09_Cali_90s_V30_Cab.wav",
+                    "name":  "09_Cali_90s_V30_Cab"
+                },
+                {
+                    "file":  "assets/irs/10_Fender_59_Tweed_Clean.wav",
+                    "name":  "10_Fender_59_Tweed_Clean"
+                },
+                {
+                    "file":  "assets/irs/11_Vox_64_AC30_Chime.wav",
+                    "name":  "11_Vox_64_AC30_Chime"
+                },
+                {
+                    "file":  "assets/irs/12_ML_Best_V30_Mix.wav",
+                    "name":  "12_ML_Best_V30_Mix"
+                },
+                {
+                    "file":  "assets/irs/13_Downtuned_Metal_Rhythm.wav",
+                    "name":  "13_Downtuned_Metal_Rhythm"
+                }
+            ]
+}

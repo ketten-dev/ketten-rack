@@ -1,0 +1,20 @@
+{
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": "web",
+  "headers": [
+    {
+      "source": "/ketten_wasm.wasm",
+      "headers": [
+        { "key": "Content-Type", "value": "application/wasm" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/(sw|worklet)\\.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" }
+      ]
+    }
+  ]
+}

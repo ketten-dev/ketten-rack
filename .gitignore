@@ -1,0 +1,15 @@
+# Build outputs
+target/
+.vercel/
+
+# Machine-specific Cargo target path
+.cargo/config.toml
+
+# Personal local recordings and profiles (do not publish)
+assets/samples/*.wav
+assets/profiles/mijn_*.json
+
+# Compiled plugin binaries
+*.vst3
+*.clap
+*.pdb
